@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "defaults": {
+    "security": "allowlist",
+    "askOnMiss": true,
+    "autoAllowSkills": false,
+    "safeBins": [
+      "/usr/bin/env",
+      "/usr/bin/printf",
+      "/usr/bin/test",
+      "/bin/echo",
+      "/bin/cat",
+      "/usr/bin/head",
+      "/usr/bin/tail",
+      "/usr/bin/wc",
+      "/usr/bin/grep",
+      "/usr/bin/sed",
+      "/usr/bin/awk",
+      "/usr/bin/find",
+      "/usr/bin/jq",
+      "/usr/bin/rg",
+      "/usr/bin/curl"
+    ],
+    "allowlist": [
+      "/usr/bin/python3",
+      "/usr/bin/node",
+      "/usr/bin/npm",
+      "/usr/bin/git",
+      "/usr/bin/make"
+    ]
+  }
+}

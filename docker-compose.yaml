@@ -1,0 +1,57 @@
+services:
+  openclaw:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        OPENCLAW_REF: v2026.2.24
+
+    container_name: openclaw
+
+    ports:
+      - "127.0.0.1:18789:18789"
+      - "127.0.0.1:18791:18791"
+      - "127.0.0.1:18792:18792"
+
+    environment:
+      HOME: /home/node
+      OPENCLAW_HOME: /home/node/.openclaw
+      OPENCLAW_WORKSPACE: /workspace
+      OPENCLAW_CONFIG_PATH: /home/node/.openclaw/openclaw.json
+      XDG_CACHE_HOME: /home/node/.cache
+      COREPACK_HOME: /home/node/.cache/node/corepack
+      PLAYWRIGHT_BROWSERS_PATH: /home/node/.cache/ms-playwright
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY}
+
+    user: "${HOST_UID}:${HOST_GID}"
+    group_add:
+      - "${DOCKER_GID}"
+
+    volumes:
+      - openclaw_home:/home/node/.openclaw
+      - openclaw_cache:/home/node/.cache
+      - ./workspace:/workspace:rw
+      - ./config:/config:ro
+      - /var/run/docker.sock:/var/run/docker.sock
+
+    read_only: true
+
+    tmpfs:
+      - /tmp:size=256m,noexec,nosuid,nodev
+      - /run:size=64m,noexec,nosuid,nodev
+
+    security_opt:
+      - no-new-privileges:true
+
+    cap_drop:
+      - ALL
+
+    pids_limit: 256
+    mem_limit: 2g
+    cpus: 2.0
+
+    restart: unless-stopped
+
+volumes:
+  openclaw_home:
+  openclaw_cache:

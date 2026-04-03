@@ -1,0 +1,52 @@
+{
+  "$schema": "https://docs.openclaw.ai/schema/gateway.json",
+  "gateway": {
+    "mode": "local",
+    "bind": "lan",
+    "controlUi": {
+      "enabled": true,
+      "allowedOrigins": [
+        "http://127.0.0.1:18789",
+        "http://localhost:18789"
+      ]
+    }
+  },
+  "agents": {
+    "defaults": {
+      "sandbox": {
+        "mode": "all",
+        "scope": "agent",
+        "workspaceAccess": "rw",
+        "docker": {
+          "image": "openclaw-sandbox:bookworm-slim",
+          "network": "none",
+          "workdir": "/workspace",
+          "binds": []
+        }
+      }
+    }
+  },
+  "tools": {
+    "allow": [
+      "read",
+      "write",
+      "edit",
+      "apply_patch",
+      "exec",
+      "fetch"
+    ],
+    "deny": [
+      "browser"
+    ],
+    "elevated": {
+      "enabled": false
+    },
+    "exec": {
+      "backgroundMs": 10000,
+      "timeoutSec": 300,
+      "cleanupMs": 600000,
+      "notifyOnExit": true,
+      "notifyOnExitEmptySuccess": false
+    }
+  }
+}
